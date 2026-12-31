@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Contact Exporter</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28">
+      <div>
+        <h1>WA Contact Exporter</h1>
+        <p class="sub">Runs on your computer only. No account, no limits, nothing uploaded.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="pill" role="status">Not connected</span>
+      <button id="btn-refresh" class="btn">Refresh from WhatsApp</button>
+      <button id="btn-backup" class="btn primary" disabled>Full backup (.zip)</button>
+    </div>
+  </header>
+
+  <!-- Shown when there is no data yet -->
+  <main id="empty" class="empty" hidden>
+    <div class="card">
+      <h2 id="empty-title"></h2>
+      <p id="empty-text"></p>
+      <ol id="empty-steps"></ol>
+      <div class="row">
+        <button id="empty-action" class="btn primary"></button>
+        <button id="empty-retry" class="btn">Try again</button>
+        <button id="empty-demo" class="btn ghost">Try with sample data</button>
+      </div>
+      <p id="empty-detail" class="muted small"></p>
+    </div>
+  </main>
+
+  <main id="app" class="app" hidden>
+    <aside class="side">
+      <nav id="sources" class="sources" aria-label="What to export"></nav>
+      <section id="group-panel" class="group-panel">
+        <div class="group-tools">
+          <input id="group-search" type="search" placeholder="Search groups" aria-label="Search groups">
+          <div class="row tight">
+            <button id="group-all" class="btn small">Select all</button>
+            <button id="group-none" class="btn small">Clear</button>
+            <span id="group-count" class="muted small"></span>
+          </div>
+        </div>
+        <ul id="group-list" class="group-list"></ul>
+      </section>
+      <section id="source-note" class="source-note muted small" hidden></section>
+    </aside>
+
+    <section class="main">
+      <div class="filters">
+        <input id="f-q" type="search" placeholder="Search name or number" aria-label="Search name or number">
+        <select id="f-saved" aria-label="Saved or unsaved">
+          <option value="any">Saved and unsaved</option>
+          <option value="saved">Saved contacts only</option>
+          <option value="unsaved">Unsaved only</option>
+        </select>
+        <select id="f-country" aria-label="Country"></select>
+        <select id="f-members" aria-label="Current or past members" title="WhatsApp keeps a short history of people who left or were removed from a group. Their phone number is shown only where WhatsApp has linked it on this device.">
+          <option value="current">Current members</option>
+          <option value="all">Current and past members</option>
+          <option value="past">Past members only</option>
+        </select>
+        <label class="check"><input id="f-phone" type="checkbox"> Has phone number</label>
+        <label class="check" id="wrap-admins"><input id="f-admins" type="checkbox"> Admins only</label>
+        <label class="check"><input id="f-me" type="checkbox" checked> Leave me out</label>
+        <label class="check" id="wrap-merge" title="One row per person even if they are in several selected groups"><input id="f-merge" type="checkbox"> Merge duplicates</label>
+      </div>
+
+      <div class="exportbar">
+        <div class="count"><strong id="row-count">0</strong> <span id="row-label">rows</span> <span id="row-extra" class="muted"></span></div>
+        <div class="row">
+          <details id="columns" class="columns">
+            <summary class="btn">Columns</summary>
+            <div id="column-list" class="column-list"></div>
+          </details>
+          <button class="btn primary" data-export="csv">CSV</button>
+          <button class="btn primary" data-export="xlsx">Excel</button>
+          <button class="btn primary" data-export="vcf">vCard</button>
+          <button class="btn primary" data-export="json">JSON</button>
+        </div>
+      </div>
+      <label class="check small muted" id="wrap-sheets"><input id="f-sheets" type="checkbox"> In Excel, also add a separate sheet for each selected group</label>
+
+      <div class="tablewrap">
+        <table id="table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <p id="table-empty" class="muted pad" hidden></p>
+      </div>
+      <p id="table-note" class="muted small"></p>
+    </section>
+  </main>
+
+  <footer class="foot muted small">
+    <span id="foot-info"></span>
+    <button id="btn-diag" class="link">Diagnostics</button>
+  </footer>
+
+  <dialog id="diag">
+    <h2>Diagnostics</h2>
+    <p class="muted small">Field names and record counts only. No names, numbers or messages are shown here, so this is safe to copy when asking for help.</p>
+    <pre id="diag-text"></pre>
+    <div class="row end">
+      <button id="diag-copy" class="btn">Copy</button>
+      <button id="diag-close" class="btn primary">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="lib/countries.js"></script>
+  <script src="lib/reader.js"></script>
+  <script src="lib/model.js"></script>
+  <script src="lib/exporters.js"></script>
+  <script src="lib/demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

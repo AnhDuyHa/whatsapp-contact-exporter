@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "WA Contact Exporter (Local)",
+  "short_name": "WA Exporter",
+  "version": "1.1.0",
+  "description": "Export WhatsApp Web group members, saved contacts and chat contacts to CSV, Excel, vCard or JSON. Free, no limits, everything stays on your computer.",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Open WA Contact Exporter",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
